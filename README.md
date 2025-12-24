@@ -1,0 +1,2 @@
+# VIRTUAL-MCB-AND-RCCB-ASSEMBLY-INSPECTION-AND-PROTECTION-TRAINING-SIMULATOR
+Virtual MCB and RCCB Assembly, Inspection and Protection Training Simulator is an interactive electronics training tool that simulates breaker assembly sequence, visual inspection checkpoints, and protection behavior using circuit diagrams, fault scenarios, and real-time status indicators for operator and training engineer use.
