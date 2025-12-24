@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual MCB & RCCB Assembly, Inspection & Protection Training Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-bolt"></i> Virtual MCB & RCCB Training Simulator</h1>
+        <p>Interactive Electronics Training Tool for Assembly, Inspection & Protection</p>
+    </header>
+
+    <nav>
+        <button id="assemblyBtn" class="nav-btn active"><i class="fas fa-tools"></i> Assembly</button>
+        <button id="inspectionBtn" class="nav-btn"><i class="fas fa-search"></i> Inspection</button>
+        <button id="protectionBtn" class="nav-btn"><i class="fas fa-shield-alt"></i> Protection</button>
+        <button id="tutorialBtn" class="nav-btn"><i class="fas fa-book"></i> Tutorial</button>
+    </nav>
+
+    <div class="container">
+        <!-- Assembly Mode -->
+        <div id="assemblyMode" class="mode active">
+            <h2>Step-by-Step Assembly</h2>
+            <div class="assembly-steps">
+                <div class="step" id="step1">
+                    <h3>Step 1: Connect Phase Wire</h3>
+                    <p>Drag the phase wire to connect to the MCB input.</p>
+                    <div class="drag-area" id="phaseDrag"></div>
+                </div>
+                <div class="step" id="step2">
+                    <h3>Step 2: Install MCB</h3>
+                    <p>Place the MCB in the circuit.</p>
+                    <div class="component" draggable="true" id="mcbComponent">MCB</div>
+                </div>
+                <div class="step" id="step3">
+                    <h3>Step 3: Install RCCB</h3>
+                    <p>Place the RCCB after the MCB.</p>
+                    <div class="component" draggable="true" id="rccbComponent">RCCB</div>
+                </div>
+                <div class="step" id="step4">
+                    <h3>Step 4: Connect Load</h3>
+                    <p>Connect the output to the load.</p>
+                    <div class="drag-area" id="loadDrag"></div>
+                </div>
+            </div>
+            <button id="nextStepBtn">Next Step</button>
+            <p id="assemblyStatus">Assembly Progress: 0/4</p>
+        </div>
+
+        <!-- Inspection Mode -->
+        <div id="inspectionMode" class="mode">
+            <h2>Component Inspection</h2>
+            <div class="inspection-checklist">
+                <div class="check-item">
+                    <input type="checkbox" id="checkConnections">
+                    <label for="checkConnections">Check all electrical connections</label>
+                </div>
+                <div class="check-item">
+                    <input type="checkbox" id="checkRatings">
+                    <label for="checkRatings">Verify MCB and RCCB ratings</label>
+                </div>
+                <div class="check-item">
+                    <input type="checkbox" id="checkGrounding">
+                    <label for="checkGrounding">Ensure proper grounding</label>
+                </div>
+                <div class="check-item">
+                    <input type="checkbox" id="checkPolarity">
+                    <label for="checkPolarity">Check phase and neutral polarity</label>
+                </div>
+            </div>
+            <button id="inspectBtn">Perform Inspection</button>
+            <p id="inspectionResult"></p>
+        </div>
+
+        <!-- Protection Mode -->
+        <div id="protectionMode" class="mode">
+            <h2>Protection Simulation</h2>
+            <div class="diagram-container">
+                <svg id="circuitDiagram" width="600" height="300">
+                    <!-- Power Source -->
+                    <circle cx="50" cy="150" r="20" fill="#ffeb3b" stroke="#000"/>
+                    <text x="35" y="155">AC</text>
+
+                    <!-- Wires -->
+                    <line x1="70" y1="150" x2="120" y2="150" stroke="#000" stroke-width="4" id="wire1"/>
+                    <line x1="180" y1="150" x2="230" y2="150" stroke="#000" stroke-width="4" id="wire2"/>
+                    <line x1="290" y1="150" x2="340" y2="150" stroke="#000" stroke-width="4" id="wire3"/>
+                    <line x1="400" y1="150" x2="450" y2="150" stroke="#000" stroke-width="4" id="wire4"/>
+                    <line x1="510" y1="150" x2="550" y2="150" stroke="#000" stroke-width="4" id="wire5"/>
+
+                    <!-- MCB -->
+                    <rect x="120" y="120" width="60" height="60" fill="#4caf50" stroke="#000" id="mcbRect"/>
+                    <text x="135" y="155">MCB</text>
+                    <circle cx="150" cy="135" r="5" fill="#fff" id="mcbSwitch"/>
+
+                    <!-- RCCB -->
+                    <rect x="230" y="120" width="60" height="60" fill="#2196f3" stroke="#000" id="rccbRect"/>
+                    <text x="240" y="155">RCCB</text>
+                    <circle cx="260" cy="135" r="5" fill="#fff" id="rccbSwitch"/>
+
+                    <!-- Load -->
+                    <rect x="400" y="130" width="60" height="40" fill="#ff9800" stroke="#000"/>
+                    <text x="410" y="150">LOAD</text>
+                </svg>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Load Current (A):</label>
+                    <input type="range" id="currentSlider" min="0" max="50" value="5">
+                    <span id="currentValue">5</span>
+                </div>
+                <div class="control-group">
+                    <label>MCB Rated Current (A):</label>
+                    <input type="number" id="mcbRating" value="10" min="1" max="100">
+                </div>
+                <div class="control-group">
+                    <label>Earth Leakage (mA):</label>
+                    <input type="range" id="leakageSlider" min="0" max="100" value="10">
+                    <span id="leakageValue">10</span>
+                </div>
+                <div class="control-group">
+                    <label>RCCB Sensitivity (mA):</label>
+                    <input type="number" id="rccbRating" value="30" min="10" max="500">
+                </div>
+                <div class="scenario-buttons">
+                    <button id="normalBtn">Normal Operation</button>
+                    <button id="overloadBtn">Overload</button>
+                    <button id="shortCircuitBtn">Short Circuit</button>
+                    <button id="leakageBtn">Earth Leakage</button>
+                </div>
+                <button id="applyLoadBtn">Apply Load</button>
+                <button id="resetBtn">Reset System</button>
+            </div>
+
+            <div class="status-panel">
+                <h3>System Status:</h3>
+                <p id="status">System Normal <i class="fas fa-check-circle"></i></p>
+                <div id="explanation"></div>
+            </div>
+        </div>
+
+        <!-- Tutorial Mode -->
+        <div id="tutorialMode" class="mode">
+            <h2>Training Tutorial</h2>
+            <div class="tutorial-content">
+                <h3>What is MCB?</h3>
+                <p>MCB (Miniature Circuit Breaker) protects against overload and short circuits by automatically switching off the electrical circuit.</p>
+                <h3>What is RCCB?</h3>
+                <p>RCCB (Residual Current Circuit Breaker) detects earth leakage and prevents electric shock by cutting off power.</p>
+                <h3>How to Use This Simulator:</h3>
+                <ol>
+                    <li>Start with Assembly mode to learn component placement.</li>
+                    <li>Use Inspection mode to check installations.</li>
+                    <li>Test Protection scenarios to understand safety mechanisms.</li>
+                </ol>
+            </div>
+            <button id="startQuizBtn">Take Quiz</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-graduation-cap"></i> Professional Electronics Training Simulator – No Hardware Required</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
